@@ -46,6 +46,12 @@ BEGIN
     RAISE EXCEPTION 'line required';
   END IF;
 
+  -- 은행 광고/이벤트 푸시(예: 콕뱅크 이벤트)는 거래가 아니므로 저장하지 않음
+  -- (2026-12-17: 광고 문구 속 숫자가 4,000원 지출로 잘못 들어가 잔액이 틀어졌던 적이 있음)
+  IF p_line !~ '(입금|출금|승인|결제|취소)' THEN
+    RETURN json_build_object('success', false, 'skipped', 'not a transaction message');
+  END IF;
+
   -- 입금/출금 구분
   IF p_line ~* '입금' THEN
     v_type := '수입';

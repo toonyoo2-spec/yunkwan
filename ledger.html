@@ -939,7 +939,8 @@ const PAYMENT_META = {
 const CARD_BALANCE_ANCHOR = '2026-08-04';
 const CARD_STARTING_BALANCE = {
   "하나[보라]": 4293521,
-  "농협[관]": 783971, // 8/4 이전 결제수단 오분류 보정 +2만원, 8/5 실잔고 보정 -9천원(거래 내역 없이)
+  // 8/4 이전 결제수단 오분류 보정 +2만원, 8/5 실잔고 보정 -9천원, 12/17 실잔고(5,199원)에 맞춰 -45,414원 보정(거래 내역 없이)
+  "농협[관]": 738557,
 };
 
 /* 신용카드 결제수단×월 별 "누적 시작값" 예외 처리. 개별 거래로 다 기록하지 못했지만
@@ -1373,6 +1374,7 @@ function buildCardStatusLines(ym){
    0-2. 정기 자동이체 (매월 반복) — 연도·월과 무관하게 매월 자동으로 채워집니다.
    해당 월에 아직 만들어지지 않았으면 그 달을 처음 열 때 자동으로 거래로 추가됩니다.
    ================================================================================= */
+// 관(농협[관]) 출금은 MacroDroid가 문자로 자동 기록하므로 여기에 넣지 않음(중복 방지).
 const DEFAULT_RECURRING_TEMPLATES = [
   { key:"r_loan1",     day:3,  scope:"공동", main:"주거비", category:"집대출",   note:"신용대출",                     amount:108665, payment:"하나[보라]" },
   { key:"r_google_b",  day:9,  scope:"보라", main:"구독",   category:"기타",     note:"보라 구글",                     amount:2400,   payment:"현대카드[보라]" },
@@ -1381,14 +1383,10 @@ const DEFAULT_RECURRING_TEMPLATES = [
   { key:"r_driverins", day:10, scope:"공동", main:"건강", category:"보험", note:"운전자보험",                 amount:6510,   payment:"하나[보라]" },
   { key:"r_phone_b",   day:12, scope:"보라", main:"통신비", category:"핸드폰",   note:"보라 핸드폰",                   amount:78900,  payment:"현대카드[보라]" },
   { key:"r_coway",     day:12, scope:"공동", main:"주거비", category:"정수기",   note:"코웨이",                       amount:14900,  payment:"현대카드[보라]" },
-  { key:"r_google_g",  day:14, scope:"관",   main:"구독",   category:"기타",     note:"관 구글",                       amount:2400,   payment:"농협[관]" },
   { key:"r_mgmtfee",   day:20, scope:"공동", main:"주거비", category:"관리비",   note:"관리비",                       amount:250000, payment:"하나[보라]" },
-  { key:"r_tvnet",     day:21, scope:"공동", main:"주거비", category:"TV인터넷", note:"TV / 인터넷",                  amount:46563,  payment:"농협[관]" },
   { key:"r_borafee",   day:22, scope:"공동", main:"가족",   category:"가족",     note:"보라네 회비",                   amount:200000, payment:"하나[보라]" },
   { key:"r_ins_b",     day:23, scope:"보라", main:"건강",   category:"실비보험", note:"보라보험(삼성화재)",           amount:22210,  payment:"하나[보라]" },
-  { key:"r_ins_g",     day:23, scope:"관",   main:"건강",   category:"실비보험", note:"관 보험(삼성화재)",             amount:16647,  payment:"농협[관]" },
   { key:"r_mortgage",  day:25, scope:"공동", main:"주거비", category:"집대출",   note:"보금자리론",                   amount:680000, payment:"하나[보라]" },
-  { key:"r_phone_g",   day:25, scope:"관",   main:"통신비", category:"핸드폰",   note:"관 핸드폰 (28,000+47,000)",     amount:75000,  payment:"농협[관]" },
   { key:"r_coupang",   day:26, scope:"공동", main:"구독",   category:"쇼핑",     note:"쿠팡",                         amount:7890,   payment:"하나[보라]" },
   { key:"r_icloud",    day:26, scope:"보라", main:"구독",   category:"기타",     note:"아이클라우드",                 amount:1100,   payment:"현대카드[보라]" },
 ];
