@@ -963,8 +963,9 @@ const CREDIT_CARD_BASE_OVERRIDES = {
    앞으로 기준일을 다시 잡을 일이 생기면, 그 시점의 실제 잔액을 넣고 날짜를
    바꾸면 됩니다. 단 기준일을 "오늘"로 잡으면 그날보다 앞선 날짜로 뒤늦게
    입력하는 거래가 계산에서 빠지니, 이미 쓴 건 전부 시작잔액에 녹여야 합니다. */
-const POINT_BALANCE_ANCHOR   = { "복지포인트[관]": '2026-09-13' };
-const POINT_STARTING_BALANCE = { "복지포인트[관]": 85367 };
+// 12/18 실잔액(4,597원)으로 재기준 — 9/13 이후 포인트 사용분 상당수가 기록되지 않아 차이가 커서 다시 잡음
+const POINT_BALANCE_ANCHOR   = { "복지포인트[관]": '2026-12-18' };
+const POINT_STARTING_BALANCE = { "복지포인트[관]": 4597 };
 const POINT_MONTHLY_GRANT    = { "복지포인트[관]": 200000 };
 
 function isPointPayment(payment){ return !!POINT_MONTHLY_GRANT[payment]; }
