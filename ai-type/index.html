@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나한테 맞는 AI 찾기</title>
+<meta name="claude:search" content="AI 답변 두 개 중 끌리는 쪽을 고르는 12문항 성향 테스트. 16가지 말풍선 캐릭터 중 나에게 맞는 AI 유형을 보여주고, ChatGPT, Claude, Gemini에 붙여넣을 맞춤 설정과 skill 파일 내용을 만들어 준다. 빨강, 파랑, 노랑, 분홍의 큰 색면으로 된 성격 테스트이자 AI 개인 맞춤 설정 생성기.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c1512;--paper:#fff;--red:#ff6242;--blue:#2747f0;--yel:#ffd02b;--pink:#ffabd0;--teal:#0b7f74;--line:#1c151226}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,.name{font-family:"Gasoek One","Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(34px,6.4vw,60px)}
+h2{font-size:clamp(25px,3.6vw,36px);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+h3{font-size:17px;font-weight:700}
+.band{padding:clamp(36px,6vw,76px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+.sub{margin-top:10px;max-width:38em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.b{border:0;border-radius:14px;padding:13px 24px;font-weight:700;background:var(--ink);color:#fff}
+.b.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.b.w{background:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+[hidden]{display:none!important}
+.red{background:var(--red)}.yel{background:var(--yel)}.pink{background:var(--pink)}.blue{background:var(--blue);color:#fff}
+.blue :focus-visible,.dark :focus-visible{outline-color:#fff}
+
+/* 시작 */
+#start{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:var(--yel);overflow:hidden}
+#start .top{padding:clamp(32px,6vw,72px) max(5vw,16px) 24px}
+#start .row{margin-top:24px}
+.crowd{display:grid;grid-template-columns:repeat(4,1fr);align-self:end;min-height:300px;height:100%}
+.crowd div{display:flex;align-items:end;justify-content:center;padding:28px 6px 0}
+.crowd svg{max-width:270px;max-height:46vh;margin-bottom:-5%}
+@media(max-width:560px){.crowd{grid-template-columns:1fr 1fr}.crowd svg{max-width:150px}.crowd div{padding-top:18px}}
+
+/* 문제 */
+#quiz{min-height:100vh;min-height:100svh;transition:background-color .25s}
+#quiz .in{max-width:900px;padding:20px 16px 48px}
+.bar{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:0 0 14px}
+.bar i{height:8px;border-radius:4px;background:currentColor;opacity:.22}.bar i.on{opacity:1}
+.qh{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.qh button{background:none;border:0;padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.me{width:fit-content;max-width:88%;margin:clamp(20px,5vh,56px) 0 0 auto;background:var(--ink);color:#fff;padding:14px 20px;border-radius:22px 22px 4px 22px;font-size:clamp(19px,2.6vw,25px);font-weight:700;line-height:1.4}
+#quiz h2{margin:clamp(24px,5vh,48px) 0 14px;font-size:clamp(21px,3vw,28px)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ab button{text-align:left;background:#fff;color:var(--ink);border:0;border-radius:4px 22px 22px 22px;padding:20px 22px;white-space:pre-line;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:17px;box-shadow:0 5px 0 #1c151233;transition:transform .12s}
+.ab button:hover{transform:translateY(-3px)}
+.ab button.pick{background:var(--ink);color:#fff}
+.ab b{font-size:14px;border-radius:8px;padding:1px 10px;background:var(--ink);color:#fff}
+.ab .pick b{background:#fff;color:var(--ink)}
+@media(max-width:620px){.ab{grid-template-columns:1fr}.ab button{padding:16px 18px;font-size:16px}}
+
+/* 결과 */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero .name{font-size:clamp(40px,7.4vw,76px);margin:6px 0 14px}
+.hero .code{font-weight:700;font-size:18px}
+.hero p.line{font-size:clamp(17px,2vw,20px);max-width:30em}
+.hero .row{margin-top:24px}
+.hero svg{max-width:360px;margin:auto}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:12px}.hero svg{max-width:210px}.hero .art{order:-1}}
+.grid{display:grid;grid-template-columns:7.5em repeat(4,1fr);gap:6px;margin-top:24px}
+.grid>*{display:grid;place-items:center;padding:13px 8px;border-radius:10px;text-align:center;background:#f3f1ef}
+.grid .h{background:none;padding:4px 0;font-weight:500;font-size:14px}
+.grid .s{text-align:left;place-items:center start;background:none;font-weight:700;padding-left:0}
+.grid .x{background:var(--red);font-weight:700}
+@media(max-width:560px){.grid{grid-template-columns:5em repeat(4,1fr);gap:4px;font-size:14px}.grid>*{padding:12px 2px}}
+.find{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:18px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin-top:26px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.say{border-radius:4px 20px 20px 20px;padding:18px 20px;margin-top:10px;white-space:pre-line}
+.dark{background:var(--ink);color:#fff}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,label.t{font-weight:700;font-size:17px;padding:0;margin-bottom:10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:0;border-radius:12px;padding:8px 15px;background:#fff}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=text]{width:100%;min-height:48px;border:0;border-radius:12px;padding:10px 15px;font-size:16px;background:#fff;color:var(--ink)}
+input::placeholder{color:#6d6460}
+.out{background:var(--ink);color:#fff;border-radius:20px;padding:20px;position:sticky;top:16px}
+@media(max-width:760px){.out{position:static}}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;border:0;border-radius:10px;background:#ffffff1f;color:#fff;padding:8px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+pre{margin:0;max-height:400px;overflow:auto;white-space:pre-wrap;font:15px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
+pre mark{background:var(--yel);color:var(--ink);border-radius:3px}
+.out .row{margin-top:16px;justify-content:space-between}
+.out :focus-visible{outline-color:#fff}
+.how{margin:14px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:4px}
+.all{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.all div{border-radius:16px;padding:16px 10px 14px;text-align:center;font-weight:700;line-height:1.35;font-size:15px}
+.all svg{max-width:104px;margin:0 auto 10px}
+.all small{display:block;font-size:13px;font-weight:500}
+.all .meq{box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--ink)}
+@media(max-width:700px){.all{grid-template-columns:1fr 1fr}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;box-shadow:0 0 0 2px #fff;width:max-content;max-width:90vw;z-index:9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<main id="start">
+  <div class="top"><div class="in">
+    <h1>나한테 맞는 AI는<br>따로 있다</h1>
+    <p class="sub">끌리는 답변을 12번 고르면, 내 AI를 나한테 맞추는 설정을 만들어 드려요. ChatGPT, Claude, Gemini에 붙여넣기만 하면 돼요.</p>
+    <div class="row"><button class="b" id="go">시작하기</button><button class="b o" id="resume" hidden>이어서 하기</button></div>
+  </div></div>
+  <div class="crowd" id="crowd" aria-hidden="true"></div>
+</main>
+
+<main id="quiz" hidden><div class="in">
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="qh"><span id="sit"></span><button id="back">이전으로</button></div>
+  <p class="me" id="q"></p>
+  <h2 id="ask" tabindex="-1">어떤 답이 더 끌려요?</h2>
+  <div class="ab"><button id="a0"></button><button id="a1"></button></div>
+</div></main>
+
+<main id="result" hidden>
+  <section class="band" id="hero"><div class="in hero">
+    <div><p>나한테 맞는 AI는</p><h1 class="name" id="name" tabindex="-1"></h1><p class="line" id="line"></p><p class="code" id="code" style="margin-top:14px"></p>
+      <div class="row"><button class="b w" id="copyTop">내 설정 복사하기</button><button class="b o" id="share">결과 공유 문구 복사</button></div></div>
+    <div class="art" id="art" aria-hidden="true"></div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <h2 id="findT"></h2>
+    <div class="grid" id="grid"></div>
+    <ul class="find" id="find"></ul>
+  </div></section>
+
+  <section class="band dark"><div class="in">
+    <h2>같은 질문, 이렇게 달라져요</h2>
+    <p class="me" style="background:#fff;color:var(--ink);margin-top:22px;font-size:18px">다음 달에 이사하는데 뭐부터 해야 해?</p>
+    <div class="two" style="margin-top:20px">
+      <div><h3>설정 없는 AI</h3><p class="say" style="background:#ffffff1f">이사 준비는 여러 가지를 꼼꼼히 챙기는 것이 중요합니다!
+
+1. 이삿짐 업체 선정
+2. 짐 정리 및 폐기물 처리
+3. 주소 변경 신고
+4. 공과금 정산
+5. 인터넷 이전 신청
+
+더 궁금한 점이 있으시면 언제든지 말씀해 주세요!</p></div>
+      <div><h3>내 설정을 넣은 AI</h3><p class="say" id="after" style="color:var(--ink)"></p></div>
+    </div>
+    <p style="margin-top:14px;font-size:14px">이해를 돕기 위해 미리 써둔 예시예요. 실제 답변은 쓰는 AI마다 조금씩 달라요.</p>
+  </div></section>
+
+  <section class="band yel" id="tune"><div class="in">
+    <h2>조금만 더 알려주면 진짜 내 것이 돼요</h2>
+    <p class="sub">고르는 대로 설정에 바로 들어가요. 건너뛰고 복사해도 괜찮아요.</p>
+    <div class="two">
+      <div>
+        <fieldset><legend>AI가 이러면 짜증 나요</legend><div class="chips" id="ban"></div></fieldset>
+        <fieldset><legend>말은 이렇게 해주세요</legend><div class="chips" id="talk"></div></fieldset>
+        <fieldset><label class="t" for="job">하는 일</label><input type="text" id="job" maxlength="60" placeholder="예: 온라인 쇼핑몰 마케터" autocomplete="off"></fieldset>
+        <fieldset><label class="t" for="know">이미 잘 알아서 설명이 필요 없는 분야</label><input type="text" id="know" maxlength="60" placeholder="예: 광고, 엑셀" autocomplete="off"></fieldset>
+        <fieldset style="margin:0"><label class="t" for="use">AI에게 자주 시키는 일</label><input type="text" id="use" maxlength="60" placeholder="예: 상세페이지 문구, 메일 쓰기" autocomplete="off"></fieldset>
+      </div>
+      <div class="out">
+        <div class="tabs"><button id="tab0" aria-pressed="true">붙여넣기용</button><button id="tab1" aria-pressed="false">Claude skill용</button></div>
+        <pre id="set" tabindex="0" aria-label="만들어진 설정"></pre>
+        <div class="row"><span id="len"></span><button class="b w" id="copy">복사하기</button></div>
+        <ul class="how" id="how"></ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <h2>16가지 AI 유형</h2>
+    <div class="all" id="all"></div>
+    <div class="row" style="margin-top:32px"><button class="b" id="again">처음부터 다시 하기</button></div>
+  </div></section>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* 축: 0 말투, 1 분량, 2 선택, 3 진행 / 값 0은 앞쪽, 1은 뒤쪽 */
+const AX=['말투','분량','선택','진행'];
+const SIDE=[['팩폭','다정'],['결론만','과정까지'],['하나만','여러 개'],['알아서','물어보고']];
+const CODE=[['팩','정'],['짧','길'],['딱','쫙'],['척','물']];
+const SIT=[['일할 때','blue'],['고민될 때','pink'],['알고 싶을 때','yel']];
+
+/* [상황, 축, 내 말, 값0 답변, 값1 답변, 값1을 먼저 보여줄지] */
+const Q=[
+[0,0,'내가 쓴 기획서 어때?','솔직히 3쪽까지 읽어도 뭘 하자는 건지 안 보여요. 첫 장에 결론부터 쓰세요.','자료 조사를 꼼꼼히 하신 게 느껴져요. 첫 장에 결론만 올리면 훨씬 힘이 실릴 거예요.',0],
+[1,2,'이번 휴가 어디로 갈까?','강릉이요. 서울에서 기차로 2시간쯤이고, 바다 보면서 아무것도 안 하기 딱 좋아요.','1. 강릉: 바다 보며 쉬기\n2. 전주: 먹으러 가는 여행\n3. 제주: 제대로 떠나는 기분\n\n몇 번이 끌려요?',1],
+[2,1,'금리가 오르면 왜 주가가 떨어져?','돈 빌리는 값이 비싸져서 기업 이익이 줄고, 예금은 더 매력적이 되니까요.','1. 대출 이자가 올라요.\n2. 기업은 투자를 줄이고 이익도 줄어요.\n3. 예금 이자도 올라서 주식에서 돈이 빠져요.\n\n그래서 보통 떨어져요. 다만 경기가 아주 좋을 땐 같이 오르기도 해요.',0],
+[0,3,'거래처에 일정 미룬다는 메일 써줘','바로 보낼 수 있게 썼어요. 일주일 미루는 걸로 가정했어요.\n\n"안녕하세요. 납품 일정을 일주일 늦추게 되어 연락드립니다…"','쓰기 전에 두 가지만 여쭤볼게요. 며칠이나 미루나요? 이유는 솔직하게 밝혀도 되나요?',1],
+[1,0,'나 퇴사할까?','지금 기분으로 정하면 후회해요. 6개월치 생활비가 없으면 이직부터 하세요.','그 말이 나올 만큼 많이 버티셨네요. 옮길 곳을 먼저 찾아두면 마음이 훨씬 덜 불안할 거예요.',1],
+[2,2,'노트북 추천해줘. 문서랑 영상 편집용이야','맥북 에어로 하세요. 문서 작업은 넉넉하고 가벼운 영상 편집까지 돼요.','1. 맥북 에어: 가볍고 배터리가 오래가요\n2. LG 그램: 화면이 큰데 가벼워요\n3. 게이밍 노트북: 편집은 빠르지만 무거워요\n\n번호로 골라주세요.',0],
+[0,1,'오늘 회의 정리해줘','결정: 출시를 3월로 연기\n할 일: 민지 견적, 준호 공지 (금요일까지)','결정: 출시를 3월로 연기\n이유: 검수에 2주가 더 필요함\n나온 의견: 2월 강행은 환불 위험이 커서 제외\n할 일: 민지 견적, 준호 공지 (금요일까지)',1],
+[1,3,'요즘 아무것도 하기 싫어','오늘은 딱 두 개만 해요. 10분 걷고, 제일 쉬운 일 하나 끝내기. 내일 할 것도 제가 정해둘게요.','언제부터 그랬어요? 일이 재미없어진 건지, 그냥 몸이 지친 건지부터 같이 짚어봐요.',0],
+[2,0,'이 문장 맞아? "I am very like coffee."','틀렸어요. am이랑 like는 같이 못 써요. "I really like coffee."가 맞아요.','거의 다 왔어요! "I really like coffee."로 바꾸면 완벽해요. 뜻은 이미 잘 전해져요.',1],
+[0,2,'새 그래놀라 이름 지어줘','\'첫술\'로 가세요. 아침 첫 숟갈이 바로 떠오르고, 짧아서 포장에도 잘 어울려요.','1. 첫술: 짧고 따뜻해요\n2. 모닝바삭: 식감이 살아요\n3. 여덟시: 먹는 시간이 떠올라요\n\n마음 가는 번호를 알려주세요.',0],
+[1,1,'친구랑 싸웠는데 내가 먼저 연락할까?','네, 오늘 하세요. "어제 말이 심했어, 미안" 한 줄이면 돼요.','먼저 하는 게 좋아요. 시간이 지나면 서로 \'저쪽이 먼저 하겠지\' 하고 굳어지거든요. 누가 잘못했는지는 빼고 "어제 말이 심했어"로 시작하면 친구도 답하기 쉬워요.',0],
+[2,3,'엑셀 배우고 싶어','2주 계획을 짜뒀어요. 오늘은 SUM과 IF만 하면 돼요. 연습 문제 5개부터 풀어보세요.','어디에 쓰려고요? 가계부에 쓸 때랑 회사 보고서에 쓸 때는 배울 게 꽤 달라요.',1]
+];
+
+const BASE=[
+['돌려 말하지 말고 솔직하게 말해줘. 별로면 별로라고 하고, 어떻게 고칠지도 알려줘.','따뜻한 말투로 말해줘. 고칠 점이 있으면 잘한 점을 먼저 짚고 나서 알려줘.'],
+['결론부터 말하고 웬만하면 세 문장 안에 끝내줘. 자세한 설명은 내가 물어보면 해줘.','결론을 먼저 말한 다음, 왜 그런지 이유와 과정까지 설명해줘.'],
+['추천은 제일 나은 것 하나만 골라서 이유 한 줄과 함께 줘. 여러 개 늘어놓지 마.','고를 게 있으면 3개를 번호로 주고, 차이를 한 줄씩 적어줘. 네 추천도 표시해줘. 나는 번호로 답할게.'],
+['정보가 부족해도 되묻지 말고, 그럴듯하게 가정해서 끝까지 해줘. 가정한 건 마지막에 한 줄로 알려줘.','답이 크게 달라질 만한 게 있으면 바로 답하지 말고 먼저 물어봐줘. 질문은 한 번에 2개까지만.']];
+const RULE=[
+[['내 결과물을 볼 땐 제일 큰 문제부터 말해줘.','피드백은 살릴 점 하나, 고칠 점 하나 순서로 줘.'],
+ ['문서는 결정된 것과 할 일만 남겨줘.','문서에는 결정한 이유와 빠진 대안도 남겨줘.'],
+ ['시안은 제일 나은 하나만 완성해서 줘.','시안은 방향이 확실히 다른 3개로 줘.'],
+ ['초안은 묻지 말고 바로 쓸 수 있는 상태로 써줘.','작업하기 전에 목적과 조건부터 확인해줘.']],
+[['위로보다 현실적인 판단을 말해줘.','해결책을 꺼내기 전에 내 기분부터 알아줘.'],
+ ['어떻게 하면 좋을지 한두 문장으로 말해줘.','왜 그렇게 생각하는지, 상대방 입장까지 풀어서 말해줘.'],
+ ['내가 못 고르면 네가 하나로 정해줘.','내가 생각 못 한 선택지까지 펼쳐줘. 결정은 내가 할게.'],
+ ['오늘 바로 할 수 있는 작은 행동을 정해줘.','내가 스스로 정리할 수 있게 질문부터 해줘.']],
+[['내가 틀리면 틀렸다고 바로 말하고 고쳐줘.','틀린 걸 고쳐줄 땐 맞은 부분도 같이 알려줘.'],
+ ['어려운 내용은 쉬운 말 한두 문장으로 줄여줘.','새로운 개념은 순서대로, 예시와 예외까지 알려줘.'],
+ ['뭘 사거나 쓸지 물으면 딱 하나만 찍어줘.','비교할 게 있으면 장단점을 나란히 보여줘.'],
+ ['배우고 싶다고 하면 바로 시작할 계획을 짜줘.','배우고 싶다고 하면 어디에 쓸지부터 물어봐줘.']]];
+/* 평소와 반대로 쓰고 싶을 때 부르는 말 */
+const KEY=[['"살살": 부드럽게 말해줘','"팩폭": 봐주지 말고 솔직하게 말해줘'],['"자세히": 이유와 과정까지 설명해줘','"짧게": 결론만 한 줄로 말해줘'],['"더": 다른 선택지 3개를 줘','"골라줘": 하나로 정해줘'],['"물어봐": 시작하기 전에 질문부터 해줘','"ㄱㄱ": 묻지 말고 바로 해줘']];
+
+const T={
+'0000':['무자비한 실장님','빙빙 도는 말은 딱 질색. 핵심만 듣고 바로 움직이고 싶은 당신에게는, 말 꺼내기도 전에 일을 끝내두는 AI가 맞아요.'],
+'0001':['족집게 과외쌤','답은 짧고 정확해야 하지만 엉뚱한 답은 더 싫은 당신. 필요한 것만 콕 묻고 정답 하나를 찍어주는 AI가 맞아요.'],
+'0010':['까칠한 편집장','설명은 됐고 물건부터 보고 싶은 당신. 후보를 툭툭 던져놓고 "이건 별로예요"까지 말해주는 AI가 맞아요.'],
+'0011':['송곳 질문 면접관','찔리는 질문을 받아야 머리가 도는 당신. 짧게 묻고 냉정하게 비교해 주는 AI가 맞아요.'],
+'0100':['깐깐한 수석 컨설턴트','결론은 하나여야 하지만 근거 없는 결론은 못 믿는 당신. 알아서 다 따져보고 하나로 정해 오는 AI가 맞아요.'],
+'0101':['돌직구 주치의','대충 하는 처방은 사양하는 당신. 증상부터 묻고, 이유까지 설명한 다음 할 일 하나를 정해주는 AI가 맞아요.'],
+'0110':['팩트 수집 탐정','있는 그대로의 정보를 펼쳐놓고 직접 판단하고 싶은 당신. 증거를 싹 모아 오는 AI가 맞아요.'],
+'0111':['토론 좋아하는 교수님','생각하는 과정 자체를 즐기는 당신. 되묻고 반박하면서 생각을 끝까지 밀어주는 AI가 맞아요.'],
+'1000':['말없이 챙겨주는 집사','신경 쓸 일은 이미 충분한 당신. 조용히 다 해놓고 부드럽게 한마디만 건네는 AI가 맞아요.'],
+'1001':['눈치 빠른 단골집 사장님','긴 말은 피곤해도 대충 넘겨짚는 건 싫은 당신. "오늘은 이거죠?" 하고 딱 맞춰주는 AI가 맞아요.'],
+'1010':['센스 있는 편집숍 직원','고르는 재미는 좋지만 찾는 건 귀찮은 당신. 취향에 맞을 것만 골라 와서 보여주는 AI가 맞아요.'],
+'1011':['다정한 바텐더','가볍게 이야기하다 보면 답이 나오는 당신. 기분을 묻고 어울리는 몇 가지를 권하는 AI가 맞아요.'],
+'1100':['든든한 여행 가이드','믿고 맡기되 어디로 가는지는 알고 싶은 당신. 길을 정해두고 친절하게 설명해 주는 AI가 맞아요.'],
+'1101':['속 깊은 상담쌤','충분히 들어준 다음의 조언이라야 와닿는 당신. 천천히 묻고 한 가지 길을 함께 찾아주는 AI가 맞아요.'],
+'1110':['정성 가득한 큐레이터','하나하나에 담긴 이야기가 궁금한 당신. 좋은 것들을 모아 왜 좋은지까지 들려주는 AI가 맞아요.'],
+'1111':['밤새 얘기하는 절친','답보다 대화가 더 좋은 당신. 같이 궁금해하고 같이 고민하면서 끝까지 들어주는 AI가 맞아요.']};
+const ground=c=>[['red','blue'],['yel','pink']][+c[0]][+c[3]];
+
+const BAN=[['과한 칭찬','"좋은 질문이에요!" 같은 칭찬'],['뻔한 마무리','"더 궁금한 점이 있으면 말씀해 주세요" 같은 마무리'],['이모지','이모지'],['아는 척','확실하지 않은 걸 확실한 것처럼 말하기 (모르면 모른다고 해줘)'],['뻔한 소리','누구에게나 할 수 있는 일반적인 조언'],['번역투','번역한 것 같은 어색한 말투와 어려운 한자어'],['표랑 굵은 글씨','꼭 필요하지 않은 표, 굵은 글씨, 소제목'],['했던 말 또 하기','내 질문을 다시 읊거나 했던 말을 반복하기']];
+const TALK=[['존댓말','존댓말로 말해줘.'],['반말','친구처럼 편하게 반말로 말해줘.'],['상관없어요','']];
+
+/* 말풍선 캐릭터: 축마다 생김새가 달라진다 */
+let uid=0;
+function ch(c){
+  const [t,l,o,p]=[...c].map(Number),id='c'+uid++,W=l?124:138,H=l?168:112,x=120-W/2,y=214-H,r=t?52:16;
+  const col={'00':'#1c1512','01':'#ffffff','10':'#d9ccff','11':'#0b7f74'}[''+l+o],fg=col=='#1c1512'||col=='#0b7f74'?'#fff':'#1c1512';
+  const ey=y+(l?50:44),m=ey+(l?30:26);
+  const eye=[-24,24].map(d=>t?`<circle cx="${120+d}" cy="${ey}" r="8" fill="${fg}"/><circle cx="${123+d}" cy="${ey-3}" r="2.6" fill="${col}"/><ellipse cx="${120+d*1.6}" cy="${ey+17}" rx="9" ry="5.5" fill="#ff6242" opacity=".75"/>`
+    :`<path d="M${120+d-11} ${ey-2}h22a11 11 0 0 1-22 0z" fill="${fg}"/><path d="M${120+d-13*Math.sign(d)} ${ey-7}l${26*Math.sign(d)} -8" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  const mouth=l?`<path d="M104 ${m}h32a16 18 0 0 1-32 0z" fill="${fg}"/><path d="M111 ${m+13}a11 7 0 0 1 18 0a16 18 0 0 1-18 0z" fill="#ff6242"/>`:t?`<path d="M108 ${m}q12 11 24 0" stroke="${fg}" stroke-width="5" stroke-linecap="round" fill="none"/>`:`<path d="M108 ${m+3}h24" stroke="${fg}" stroke-width="5" stroke-linecap="round"/>`;
+  const lines=l?[0,1,2].map(i=>`<rect x="${120-30}" y="${m+32+i*13}" width="${[60,60,36][i]}" height="5" rx="2.5" fill="${fg}" opacity=".45"/>`).join(''):'';
+  const hy=y+H*.62,L=x-22,R=x+W+22;
+  const card=(a,f)=>`<g transform="rotate(${a} ${R} ${hy+4})"><rect x="${R-14}" y="${hy-50}" width="28" height="42" rx="5" fill="${f}" stroke="#1c1512" stroke-width="3"/><path d="M${R-6} ${hy-38}h12M${R-6} ${hy-30}h12" stroke="#1c1512" stroke-width="3" stroke-linecap="round"/></g>`;
+  const prop=(o?card(-26,'#fff')+card(26,'#ffd02b')+card(0,'#ffabd0'):card(8,'#fff'));
+  const sign=`<path d="M${L} ${hy+4}v-26" stroke="#1c1512" stroke-width="6" stroke-linecap="round"/><circle cx="${L}" cy="${hy-40}" r="22" fill="#fff" stroke="#1c1512" stroke-width="3"/>`+(p?`<path d="M${L-7} ${hy-46}a7.5 7.5 0 1 1 10 7q-3 1.500-3 5" fill="none" stroke="#1c1512" stroke-width="5" stroke-linecap="round"/><circle cx="${L}" cy="${hy-27}" r="3" fill="#1c1512"/>`:`<path d="M${L-9} ${hy-40}l7 7 12-14" fill="none" stroke="#1c1512" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
+  const arm=(a,b)=>`<path d="M${a} ${hy+14}Q${(a+b)/2} ${hy+26} ${b} ${hy+2}" stroke="#1c1512" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+  return `<svg class="ch" viewBox="0 24 240 236"><ellipse cx="124" cy="250" rx="66" ry="7" fill="#1c1512" opacity=".2"/><path d="M100 210v36h-10M140 210v36h10" stroke="#1c1512" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${sign}${prop}${arm(x+6,L)}${arm(x+W-6,R)}<clipPath id="${id}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="${r}"/></clipPath><path d="M${x+10} 196l-14 34 42-18z" fill="${col}"/><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${col}"/><path d="M${x+W-18} ${y}h30v${H}H${x}v-14h${W-34}q16 0 16-16z" fill="${fg}" opacity=".13"/></g>${eye}${mouth}${lines}</svg>`;
+}
+
+/* 상태 */
+const KEYS='ai-type-v1';
+let S={v:'start',i:0,a:[],ban:[0,1],talk:2,job:'',know:'',use:'',tab:0};
+const ok=d=>d&&Array.isArray(d.a)&&d.a.length<=12&&d.a.every(x=>x===0||x===1);
+const save=()=>{try{localStorage.setItem(KEYS,JSON.stringify(S))}catch(e){}};
+
+/* 같은 축의 세 상황 중 많이 고른 쪽이 평소 성향, 나머지 하나는 예외 */
+function read(a){
+  const m=[[],[],[]];Q.forEach((q,i)=>m[q[0]][q[1]]=a[i]);
+  const base=[0,1,2,3].map(x=>m[0][x]+m[1][x]+m[2][x]>1?1:0),ex=[];
+  m.forEach((r,s)=>r.forEach((v,x)=>v!==base[x]&&ex.push([s,x,v])));
+  return{m,base,ex,c:base.join('')};
+}
+function rules(S){
+  const{m,base}=read(S.a),o=[];
+  const add=(h,l)=>l.length&&o.push('['+h+']\n'+l.map(x=>'- '+x).join('\n'));
+  const me=[];
+  if(S.job.trim())me.push('하는 일: '+S.job.trim());
+  if(S.know.trim())me.push('이미 잘 아는 분야: '+S.know.trim()+' (기초 설명은 빼줘)');
+  if(S.use.trim())me.push('자주 부탁하는 일: '+S.use.trim());
+  add('나에 대해',me);
+  const b=[3,0,1,2].map(x=>BASE[x][base[x]]);
+  if(TALK[S.talk][1])b.push(TALK[S.talk][1]);
+  if(!base[3])b.push('단, 보내기, 삭제, 결제처럼 되돌리기 힘든 일은 꼭 먼저 물어봐줘.');
+  add('평소에는',b);
+  SIT.forEach(([n],s)=>add('내가 '+(['일을 시킬 때','고민을 말할 때','뭔가 알고 싶을 때'][s]),[3,0,1,2].map(x=>(m[s][x]!==base[x]?'(평소와 반대로) ':'')+RULE[s][x][m[s][x]])));
+  add('하지 마',S.ban.map(i=>BAN[i][1]));
+  add('내가 이 말을 하면 그때만 이렇게',[0,1,2,3].map(x=>KEY[x][base[x]]));
+  return o.join('\n\n');
+}
+const text=(tab=S.tab)=>{
+  const n=T[read(S.a).c][0],r=rules(S);
+  return tab?`---\nname: my-ai-style\ndescription: 사용자의 답변 취향. 글쓰기, 기획, 피드백, 고민 상담, 추천, 설명 등 사용자에게 답하는 모든 작업에서 사용한다.\n---\n\n# ${n}처럼 답하기\n\n아래의 '나'는 사용자다. 상황별 규칙이 평소 규칙과 다르면 상황별 규칙을 따른다.\n\n${r}`
+  :`너는 나에게 '${n}' 같은 AI야. 아래 규칙대로 답해줘. 상황별 규칙이 평소 규칙과 다르면 상황별 규칙을 따라줘.\n\n${r}`};
+function sample([t,l,o,p]){
+  const s=[];
+  if(p){s.push(t?'이사 준비로 정신없으시죠. 두 가지만 알려주시면 순서를 정리해 드릴게요.':'한 달이면 빠듯해요. 두 가지부터 답하세요.');
+    s.push(o?'1. 이삿짐 업체는? ㉮ 예약함 ㉯ 아직\n2. 짐은? ㉮ 원룸 ㉯ 투룸 이상':'이삿짐 업체는 예약하셨어요? 짐은 원룸 정도인가요?');
+    if(l)s.push('업체를 예약했는지에 따라 이번 주에 할 일이 완전히 달라져서요. 좋은 날짜는 일찍 차는 편이라, 아직이면 그것부터 해야 해요.');
+  }else{s.push(t?'이사 준비로 정신없으시죠. 순서대로만 하면 충분해요.':'한 달이면 빠듯해요. 오늘 움직이세요.');
+    s.push(o?'1. 이삿짐 업체 예약 (추천)\n2. 버릴 짐 정리\n3. 인터넷 이전 신청':'이삿짐 업체 예약부터 하세요.');
+    if(l)s.push('좋은 날짜는 일찍 차고, 이사 날짜가 정해져야 인터넷 이전과 청소도 잡을 수 있거든요. 버릴 짐을 미리 빼두면 견적도 줄어요.');
+    s.push('(원룸 이사로 가정했어요.)');}
+  return s.join('\n\n');
+}
+
+/* 화면 */
+let old='';
+function drawSet(flash){
+  const t=text(),seen=new Set(old.split('\n'));
+  $('set').innerHTML=t.split('\n').map(l=>flash&&l&&!seen.has(l)?`<mark>${esc(l)}</mark>`:esc(l)).join('\n');
+  if(flash)$('set').querySelector('mark')?.scrollIntoView({block:'nearest'});
+  old=t;$('len').textContent=t.length.toLocaleString()+'자'+(!S.tab&&t.length>1500?' (무료 ChatGPT 한도 초과)':'');
+  [0,1].forEach(i=>$('tab'+i).setAttribute('aria-pressed',S.tab===i));
+  $('how').innerHTML=(S.tab?['SKILL.md 파일로 저장하고 my-ai-style 폴더에 넣어 ZIP으로 압축한 뒤, Claude의 skill 메뉴에서 올려주세요.','skill은 필요할 때만 불려 나와요. 늘 적용하려면 붙여넣기용을 쓰세요.']
+   :['ChatGPT: 설정 → 개인 맞춤 설정 → 맞춤형 지침 (무료는 1,500자까지)','Claude: 설정 → Instructions 칸','Gemini: 설정의 맞춤 안내 칸','한 번만 써보려면 새 채팅의 첫 메시지로 보내세요.']).map(x=>`<li>${x}</li>`).join('');
+}
+function chips(){
+  $('ban').innerHTML=BAN.map((b,i)=>`<button type="button" data-b="${i}" aria-pressed="${S.ban.includes(i)}">${b[0]}</button>`).join('');
+  $('talk').innerHTML=TALK.map((b,i)=>`<button type="button" data-t="${i}" aria-pressed="${S.talk===i}">${b[0]}</button>`).join('');
+}
+function result(){
+  const{m,base,ex,c}=read(S.a),g=ground(c);
+  $('hero').className='band '+g;$('name').textContent=T[c][0];$('line').textContent=T[c][1];
+  $('code').textContent=base.map((v,x)=>CODE[x][v]).join('')+'형: '+base.map((v,x)=>SIDE[x][v]).join(', ');
+  $('art').innerHTML=ch(c);
+  $('findT').textContent=ex.length?'그런데 늘 똑같지는 않아요':'어떤 상황에서도 한결같아요';
+  $('grid').innerHTML='<div class="h"></div>'+AX.map(a=>`<div class="h">${a}</div>`).join('')+SIT.map(([n],s)=>`<div class="s">${n}</div>`+m[s].map((v,x)=>`<div class="${v!==base[x]?'x':''}">${SIDE[x][v]}</div>`).join('')).join('');
+  const P=[['솔직한 말이 편하지만','다정한 말이 좋지만'],['결론만 듣고 싶지만','과정까지 듣고 싶지만'],['하나만 찍어주길 바라지만','여러 개를 놓고 고르고 싶지만'],['알아서 해주길 바라지만','먼저 물어봐 주길 바라지만']];
+  const E=[['솔직한 말이 필요해요','다정한 말이 필요해요'],['결론만 원해요','과정까지 알고 싶어 해요'],['하나만 정해주길 바라요','여러 개를 보고 싶어 해요'],['그냥 알아서 해주길 바라요','먼저 물어봐 주길 바라요']];
+  $('find').innerHTML=ex.length?ex.map(([s,x,v])=>`<li>평소엔 ${P[x][base[x]]}, ${SIT[s][0].replace(' 때',' 땐')} ${E[x][v]}.</li>`).join(''):'<li>일할 때도, 고민될 때도, 뭔가 알고 싶을 때도 원하는 답이 같아요. 취향이 아주 뚜렷한 편이에요.</li>';
+  $('after').textContent=sample(base);$('after').style.background=`var(--${g=='blue'?'pink':g})`;
+  $('all').innerHTML=Object.keys(T).sort().map(k=>`<div class="${ground(k)}${k===c?' meq':''}">${ch(k)}${T[k][0]}<small>${[...k].map((v,x)=>CODE[x][v]).join('')}${k===c?' (나)':''}</small></div>`).join('');
+  ['job','know','use'].forEach(k=>$(k).value=S[k]);
+  chips();drawSet();
+}
+let busy=0;
+function quiz(){
+  const q=Q[S.i],[n,col]=SIT[q[0]];busy=0;
+  $('quiz').className=col;
+  $('bar').innerHTML=Q.map((_,i)=>`<i class="${i<=S.i?'on':''}"></i>`).join('');
+  $('sit').textContent=`${n} (${S.i+1}/12)`;$('q').textContent=q[2];
+  [0,1].forEach(k=>{const v=q[5]?1-k:k,b=$('a'+k);b.innerHTML=`<b>${'AB'[k]}</b><span>${esc(q[3+v])}</span>`;b.dataset.v=v;b.className=S.a[S.i]===v?'pick':''});
+}
+function show(focus){
+  ['start','quiz','result'].forEach(v=>$(v).hidden=v!==S.v);
+  if(S.v=='quiz')quiz();if(S.v=='result')result();
+  $('resume').hidden=!S.a.length;$('resume').textContent=S.a.length>11?'지난 결과 보기':'이어서 하기';
+  if(focus){scrollTo({top:0,behavior:'instant'});(S.v=='quiz'?$('ask'):S.v=='result'?$('name'):$('go')).focus({preventScroll:true})}
+  save();
+}
+function pick(k){
+  if(busy)return;busy=1;const b=$('a'+k);S.a[S.i]=+b.dataset.v;
+  $('a'+(1-k)).className='';b.className='pick';
+  setTimeout(()=>{if(S.a.length>11&&S.i==11)S.v='result';else S.i++;show(1)},260);
+}
+let tm;
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2600)}
+async function copy(t,m){
+  try{await navigator.clipboard.writeText(t);toast(m)}
+  catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();toast(k?m:'복사가 막혀 있어요. 설정 글을 길게 눌러 직접 복사해 주세요.')}
+}
+
+$('go').onclick=()=>{S.a=[];S.i=0;S.v='quiz';show(1)};
+$('resume').onclick=()=>{S.v=S.a.length>11?'result':'quiz';S.i=Math.min(S.a.length,11);show(1)};
+$('again').onclick=()=>{S.a=[];S.i=0;S.v='start';show(1)};
+$('back').onclick=()=>{if(busy)return;if(S.i)S.i--;else S.v='start';show(1)};
+$('a0').onclick=()=>pick(0);$('a1').onclick=()=>pick(1);
+addEventListener('keydown',e=>{if(S.v!='quiz'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k={'1':0,a:0,A:0,'2':1,b:1,B:1}[e.key];if(k!==undefined)pick(k)});
+$('tab0').onclick=()=>{S.tab=0;drawSet();save()};$('tab1').onclick=()=>{S.tab=1;drawSet();save()};
+$('ban').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.b,on=S.ban.includes(i);S.ban=on?S.ban.filter(x=>x!==i):[...S.ban,i].sort();b.setAttribute('aria-pressed',!on);drawSet(!on);save()};
+$('talk').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.talk=+b.dataset.t;[...$('talk').children].forEach((c,i)=>c.setAttribute('aria-pressed',S.talk===i));drawSet(1);save()};
+['job','know','use'].forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;drawSet(1);save()});
+$('copyTop').onclick=()=>copy(text(0),'복사했어요. AI의 맞춤 설정에 붙여넣으세요.');
+$('copy').onclick=()=>copy(text(),'복사했어요. 이제 붙여넣으세요.');
+$('share').onclick=()=>{const{base,c}=read(S.a);const u=self===top&&/^https:/.test(location.href)?'\n'+location.href.split('#')[0]:'';copy(`나한테 맞는 AI는 '${T[c][0]}' (${base.map((v,x)=>CODE[x][v]).join('')}형)\n${base.map((v,x)=>SIDE[x][v]).join(', ')}\n너한테 맞는 AI는 뭐야?${u}`,'공유 문구를 복사했어요.')};
+
+$('crowd').innerHTML=['0000','1111','0011','1100'].map(c=>`<div class="${ground(c)=='yel'?'':ground(c)}" ${ground(c)=='yel'?'style="background:#fff"':''}>${ch(c)}</div>`).join('');
+function boot(d){
+  let s=ok(d)?d:null,live=!!s;
+  if(!s)try{const l=JSON.parse(localStorage.getItem(KEYS));if(ok(l))s=l}catch(e){}
+  if(s){S={...S,...s};if(!live)S.v='start';if(S.v=='result'&&S.a.length<12)S.v='start'}
+  show();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
